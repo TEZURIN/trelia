@@ -1,0 +1,21 @@
+/* Группы (SPEC.md 5.9) */
+.group-head { display: flex; align-items: baseline; gap: 8px; }
+.group-head .sec-title { margin-right: auto; }
+.group-head .link-btn { font-size: 13px; padding: 0 4px; }
+.group .avatar { width: 32px; height: 32px; font-size: 14px; }
+.group .row .sub svg { vertical-align: -1px; }
+.group + .group { margin-top: 18px; }
+.link-btn.danger { color: var(--expense); }
+.invite-link {
+  width: 100%; padding: 12px 14px; border-radius: var(--r-sm); border: 1.5px solid var(--line); background: var(--surface);
+  font-family: var(--mono); font-size: 13px; color: var(--text); text-overflow: ellipsis;
+}
+/* Значок «общий» у проекта и счёта. */
+.shared-mark { color: var(--muted); flex: none; }
+/* «Моё / Семья» вверху «Денег». */
+.scope-seg { margin: -4px 0 14px; }
+.scope-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
+.scope-seg button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.by-mark { color: var(--faint); font-size: 12px; }
+.join-card { display: grid; gap: 12px; }
+.join-card .avatar { width: 48px; height: 48px; font-size: 20px; }

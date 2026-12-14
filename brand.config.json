@@ -1,0 +1,10 @@
+{
+  "_comment": "Название и бренд — только здесь. В коде, таблицах и криптографических метках имени нет (SPEC.md, раздел 9).",
+  "name": "Trelia",
+  "shortName": "Trelia",
+  "tagline": "Запишите и отпустите. Trelia напомнит.",
+  "description": "Задачи, заметки и деньги в одном приложении",
+  "themeColorLight": "#f7f9f8",
+  "themeColorDark": "#0e1112",
+  "supportEmail": "support@trelia.ru"
+}

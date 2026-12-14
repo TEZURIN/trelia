@@ -1,0 +1,133 @@
+/* Палитра teal-on-paper (SPEC.md 6, выбрана 2026-12-01), шрифт Manrope.
+   Правила телефона — скилл mobile-native, движение — emil-design-eng. */
+:root {
+  --bg: #f7f9f8; --surface: #ebf0ee; --card: #ffffff; --ink: #06525c; --text: #10282b; --muted: #2f737d; --faint: #567072;
+  --line: #dde6e4; --accent: #06525c; --accent-ink: #f7f9f8; --accent-soft: #d7ebe9; --accent-text: #06525c;
+  --note: #9e5900; --note-soft: #fbecd5; --income: #1d7a4a; --income-soft: #dcf1e4; --expense: #b3261e; --expense-soft: #f8dedb;
+  --shade: rgba(6, 30, 34, 0.38);
+  --glass: rgba(255, 255, 255, 0.72); --glass-edge: rgba(255, 255, 255, 0.9);
+  --shadow-float: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  --radius: 22px; --r-sm: 14px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --font: 'Manrope Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --nav-h: 62px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  color-scheme: light;
+}
+/* Ночь: нейтральный почти-чёрный, не коричневый. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1112; --surface: #171c1d; --card: #1b2122; --ink: #e3efee; --text: #e3efee; --muted: #8fb0b2; --faint: #6d8e90;
+    --line: #263032; --accent: #4fb6bb; --accent-ink: #06282b; --accent-soft: #16383a; --accent-text: #4fb6bb;
+    --note: #e3a447; --note-soft: #3a2b14; --income: #4cc283; --income-soft: #173326; --expense: #f07067; --expense-soft: #3d1c1a;
+    --shade: rgba(0, 0, 0, 0.55); --glass: rgba(27, 33, 34, 0.72); --glass-edge: rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0e1112; --surface: #171c1d; --card: #1b2122; --ink: #e3efee; --text: #e3efee; --muted: #8fb0b2; --faint: #6d8e90;
+  --line: #263032; --accent: #4fb6bb; --accent-ink: #06282b; --accent-soft: #16383a; --accent-text: #4fb6bb;
+  --note: #e3a447; --note-soft: #3a2b14; --income: #4cc283; --income-soft: #173326; --expense: #f07067; --expense-soft: #3d1c1a;
+  --shade: rgba(0, 0, 0, 0.55); --glass: rgba(27, 33, 34, 0.72); --glass-edge: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  background: var(--bg);
+}
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.45;
+  min-height: 100dvh; overscroll-behavior: none; -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button, a, [role='button'], label { touch-action: manipulation; }
+/* Плитки и строки-ссылки — это элементы управления: долгое нажатие не выделяет текст, не открывает
+   предпросмотр ссылки и не «поднимает» элемент для перетаскивания (снимок прямоугольный — пропадают
+   скругления). Ссылки и картинки внутри текста заметки (.md) ведут себя как обычно. */
+button, [role='button'], a:not(.md a) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+a:not(.md a), img:not(.md img) { -webkit-user-drag: none; }
+input, textarea, select { font: inherit; font-size: 16px; color: inherit; }
+a { color: var(--accent-text); }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- кнопки ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; padding: 0 20px; border-radius: 16px; font-weight: 700; font-size: 16px;
+  transition: transform 140ms var(--ease-out), background-color 150ms ease, opacity 150ms ease;
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-soft { background: var(--accent-soft); color: var(--ink); }
+.btn-ghost { color: var(--accent-text); }
+.btn-danger { background: var(--expense-soft); color: var(--expense); }
+.btn-block { width: 100%; }
+.btn .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin 0.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  color: var(--ink); background: var(--card); border: 1px solid var(--line);
+  transition: transform 140ms var(--ease-out);
+}
+.icon-btn:active { transform: scale(0.95); }
+.link-btn { color: var(--accent-text); font-weight: 600; padding: 6px 2px; transition: opacity 150ms ease; }
+.link-btn:active { opacity: 0.6; }
+.link-btn:disabled { color: var(--muted); font-weight: 500; }
+
+/* ---------- поля ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { font-size: 13px; font-weight: 700; color: var(--muted); }
+.field input, .field textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 14px; background: var(--card);
+  border: 1px solid var(--line); outline: none; transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field input[aria-invalid='true'] { border-color: var(--expense); }
+.field .hint { font-size: 13px; color: var(--faint); }
+.form-error {
+  background: var(--expense-soft); color: var(--expense); border-radius: 14px; padding: 10px 14px; font-weight: 600; font-size: 14px;
+}
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 52px; }
+.password-wrap button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--faint); }
+
+/* ---------- карточки и списки ---------- */
+/* Фон строк (нажатие, наведение, выбранная) обрезается по скруглению карточки — иначе у первой и последней
+   строки углы становятся прямыми. Рамка фокуса строк — внутрь, чтобы её не срезало. */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; overflow: clip; }
+.card :focus-visible { outline-offset: -2px; }
+.card-pad { padding: 16px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 52px; border-bottom: 1px solid var(--line); width: 100%; text-align: left; }
+.row:last-child { border-bottom: 0; }
+.row .grow { flex: 1; min-width: 0; }
+.row .sub { font-size: 13px; color: var(--muted); }
+button.row { transition: background-color 150ms ease; }
+button.row:active { background: var(--surface); }
+.sec-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 22px 4px 8px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.badge-on { background: var(--income-soft); color: var(--income); }
+.badge-off { background: var(--surface); color: var(--faint); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+  .btn-soft:hover { background: color-mix(in srgb, var(--accent-soft) 85%, var(--accent)); }
+  button.row:hover { background: var(--surface); }
+  .icon-btn:hover { background: var(--surface); }
+}
+
+/* Меньше движения — не ноль: смена прозрачности и цвета остаётся, сдвиги и масштаб убираем. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled), .icon-btn:active { transform: none; }
+}
